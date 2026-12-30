@@ -1,0 +1,18 @@
+# Dependensi
+node_modules/
+
+# Kredensial & konfigurasi sensitif
+.env
+.env.*
+!.env.example
+
+# Foto yang diunggah lewat halaman admin
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Log, sistem operasi, editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

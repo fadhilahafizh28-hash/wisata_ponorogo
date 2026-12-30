@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar akun | Wisata Ponorogo</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="situs-header" id="header"></header>
+  <main>
+    <div class="wadah wadah-sempit halaman">
+      <h1>Daftar akun</h1>
+      <form class="formulir" id="form">
+        <p class="pesan-form" role="alert"></p>
+        <div class="isian">
+          <label for="nama">Nama lengkap</label>
+          <input id="nama" name="nama" type="text" autocomplete="name" maxlength="100">
+          <span class="galat" data-galat="nama"></span>
+        </div>
+        <div class="isian">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="150">
+          <span class="galat" data-galat="email"></span>
+        </div>
+        <div class="isian">
+          <label for="no_hp">Nomor HP</label>
+          <input id="no_hp" name="no_hp" type="tel" autocomplete="tel" maxlength="20">
+          <span class="galat" data-galat="no_hp"></span>
+        </div>
+        <div class="isian">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" maxlength="72">
+          <span class="petunjuk">Minimal 8 karakter.</span>
+          <span class="galat" data-galat="password"></span>
+        </div>
+        <div class="isian">
+          <label for="ulangi">Ulangi password</label>
+          <input id="ulangi" name="ulangi" type="password" autocomplete="new-password" maxlength="72">
+          <span class="galat" data-galat="ulangi"></span>
+        </div>
+        <button class="tombol" type="submit">Daftar</button>
+        <p>Sudah punya akun? <a id="ke-login" href="/login.html">Masuk</a></p>
+      </form>
+    </div>
+  </main>
+  <footer class="situs-footer" id="footer"></footer>
+  <script type="module" src="/js/halaman/daftar.js"></script>
+</body>
+</html>

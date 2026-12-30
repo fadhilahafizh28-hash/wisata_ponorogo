@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar wisata | Wisata Ponorogo</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="situs-header" id="header"></header>
+  <main>
+    <div class="wadah halaman">
+      <h1>Wisata di Ponorogo</h1>
+      <div class="bagian">
+        <form class="cari" id="form-cari" role="search">
+          <input type="search" name="cari" placeholder="Cari nama atau alamat..." aria-label="Cari nama atau alamat" maxlength="100">
+          <button class="tombol">Cari wisata</button>
+        </form>
+        <div class="saring" id="kategori" role="group" aria-label="Saring kategori"></div>
+      </div>
+      <div class="bagian daftar-wisata" id="daftar" aria-live="polite"></div>
+    </div>
+  </main>
+  <footer class="situs-footer" id="footer"></footer>
+  <script type="module" src="/js/halaman/wisata.js"></script>
+</body>
+</html>

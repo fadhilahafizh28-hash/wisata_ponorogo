@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola wisata | Wisata Ponorogo</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="situs-header" id="header"></header>
+  <main>
+    <div class="wadah halaman">
+      <div class="kepala-halaman">
+        <h1>Kelola wisata</h1>
+        <button class="tombol" type="button" id="tambah">Tambah wisata</button>
+      </div>
+      <div class="saring" id="tab" role="group" aria-label="Tampilkan">
+        <button class="pil" type="button" data-terhapus="0" aria-pressed="true">Aktif</button>
+        <button class="pil" type="button" data-terhapus="1" aria-pressed="false">Terhapus</button>
+      </div>
+      <div class="bagian" id="daftar"></div>
+    </div>
+    <dialog id="dialog" aria-labelledby="judul-dialog">
+      <h2 id="judul-dialog">Tambah wisata</h2>
+      <form class="formulir" id="form">
+        <p class="pesan-form" role="alert"></p>
+        <div class="isian">
+          <label for="nama">Nama wisata</label>
+          <input id="nama" name="nama" type="text" maxlength="120">
+          <span class="galat" data-galat="nama"></span>
+        </div>
+        <div class="dua-kolom">
+          <div class="isian">
+            <label for="kategori_id">Kategori</label>
+            <select id="kategori_id" name="kategori_id"></select>
+            <span class="galat" data-galat="kategori_id"></span>
+          </div>
+          <div class="isian">
+            <label for="harga_tiket">Harga tiket (Rp)</label>
+            <input id="harga_tiket" name="harga_tiket" type="text" inputmode="numeric" maxlength="8">
+            <span class="petunjuk">Isi 0 bila gratis.</span>
+            <span class="galat" data-galat="harga_tiket"></span>
+          </div>
+        </div>
+        <div class="isian">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" name="deskripsi" maxlength="5000"></textarea>
+          <span class="galat" data-galat="deskripsi"></span>
+        </div>
+        <div class="isian">
+          <label for="alamat">Alamat</label>
+          <input id="alamat" name="alamat" type="text" maxlength="255">
+          <span class="galat" data-galat="alamat"></span>
+        </div>
+        <div class="dua-kolom">
+          <div class="isian">
+            <label for="telepon">Telepon (opsional)</label>
+            <input id="telepon" name="telepon" type="tel" maxlength="20">
+            <span class="galat" data-galat="telepon"></span>
+          </div>
+          <div class="isian">
+            <label for="jam_buka">Jam buka</label>
+            <input id="jam_buka" name="jam_buka" type="text" maxlength="100" placeholder="Setiap hari, 08.00-17.00 WIB">
+            <span class="galat" data-galat="jam_buka"></span>
+          </div>
+        </div>
+        <div class="isian">
+          <label for="link_maps">Tautan Google Maps</label>
+          <input id="link_maps" name="link_maps" type="url" maxlength="500">
+          <span class="galat" data-galat="link_maps"></span>
+        </div>
+        <div class="dua-kolom">
+          <div class="isian">
+            <label for="latitude">Latitude (opsional)</label>
+            <input id="latitude" name="latitude" type="text" placeholder="-7.798">
+            <span class="petunjuk">Untuk prakiraan cuaca.</span>
+            <span class="galat" data-galat="latitude"></span>
+          </div>
+          <div class="isian">
+            <label for="longitude">Longitude (opsional)</label>
+            <input id="longitude" name="longitude" type="text" placeholder="111.632">
+            <span class="galat" data-galat="longitude"></span>
+          </div>
+        </div>
+        <div class="isian">
+          <label for="foto">Foto</label>
+          <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+          <span class="petunjuk">JPG, PNG, atau WebP, maksimal 2 MB. Kosongkan bila tidak ingin mengganti foto.</span>
+          <span class="galat" data-galat="foto"></span>
+        </div>
+        <label class="centang"><input type="checkbox" name="unggulan" value="1"> Tampilkan sebagai wisata unggulan</label>
+        <div class="aksi">
+          <button class="tombol" type="submit">Simpan wisata</button>
+          <button class="tombol garis" type="button" id="batal">Batal</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="situs-footer" id="footer"></footer>
+  <script type="module" src="/js/halaman/admin-wisata.js"></script>
+</body>
+</html>

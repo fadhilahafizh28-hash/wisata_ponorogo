@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk admin | Wisata Ponorogo</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="situs-header" id="header"></header>
+  <main>
+    <div class="wadah wadah-sempit halaman">
+      <h1>Masuk sebagai admin</h1>
+      <form class="formulir" id="form">
+        <p class="pesan-form" role="alert"></p>
+        <div class="isian">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none">
+          <span class="galat" data-galat="username"></span>
+        </div>
+        <div class="isian">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password">
+          <span class="galat" data-galat="password"></span>
+        </div>
+        <button class="tombol" type="submit">Masuk</button>
+      </form>
+    </div>
+  </main>
+  <footer class="situs-footer" id="footer"></footer>
+  <script type="module" src="/js/halaman/admin-login.js"></script>
+</body>
+</html>
