@@ -1,7 +1,7 @@
-// Fungsi tampilan yang dipakai bersama oleh semua halaman
+
 import { api } from './api.js';
 
-/* ---------- Template HTML yang aman dari XSS ---------- */
+
 class Html {
   constructor(teks) { this.teks = teks; }
   toString() { return this.teks; }
@@ -13,14 +13,14 @@ function keHtml(nilai) {
   if (nilai === null || nilai === undefined || nilai === false) return '';
   return String(nilai).replace(/[&<>"']/g, (k) => KARAKTER[k]);
 }
-// Pemakaian: html`<p>${data}</p>`. Semua ${...} otomatis di-escape.
+
 export const html = (potongan, ...nilai) =>
   new Html(potongan.reduce((hasil, p, i) => hasil + p + (i < nilai.length ? keHtml(nilai[i]) : ''), ''));
 
 export const $ = (selektor, induk = document) => induk.querySelector(selektor);
 export const isi = (el, konten) => { el.innerHTML = keHtml(konten); };
 
-/* ---------- Format ---------- */
+
 export const rupiah = (n) => `Rp${Number(n).toLocaleString('id-ID')}`;
 export const hargaTiket = (n) => (Number(n) === 0 ? 'Gratis' : rupiah(n));
 const keTanggal = (teks) => new Date(`${teks.slice(0, 10)}T00:00:00`);
@@ -31,7 +31,7 @@ export const tanggalHari = (teks) =>
 export const waktu = (teks) => `${tanggalPanjang(teks)}, ${teks.slice(11, 16).replace(':', '.')} WIB`;
 
 export const METODE = { qris: 'QRIS', transfer: 'Transfer bank', ewallet: 'E-wallet', cash: 'Cash di loket' };
-export const STATUS = { menunggu: 'Menunggu pembayaran', lunas: 'Lunas', dibatalkan: 'Dibatalkan' };
+export const STATUS = { menunggu: 'Menunggu pembayaran', lunas: 'Pemesanan sukses', dibatalkan: 'Dibatalkan' };
 export const teksStatus = (s) => html`<span class="status status-${s}">${STATUS[s]}</span>`;
 
 export function fotoWisata(w) {
@@ -49,11 +49,11 @@ export const kartuWisata = (w) => html`
     <p class="kartu-bawah"><span>${w.nama_kategori}</span><span class="harga">${hargaTiket(w.harga_tiket)}</span></p>
   </article>`;
 
-/* ---------- Keadaan memuat, kosong, dan gagal ---------- */
+
 export const kosong = (judul, teks, tombol) => html`
   <div class="keadaan"><h3>${judul}</h3><p>${teks}</p>${tombol}</div>`;
 
-// Menampilkan "memuat", lalu hasil render, atau pesan gagal dengan tombol coba lagi
+
 export async function muat(wadah, ambil, render) {
   isi(wadah, html`<div class="memuat" role="status">Memuat data...</div>`);
   try {
@@ -104,7 +104,7 @@ export function konfirmasi(judul, teks, labelYa, labelTidak = 'Batal') {
   });
 }
 
-/* ---------- Formulir ---------- */
+
 export function tampilkanGalat(form, errors = {}, pesan = '') {
   form.querySelectorAll('[data-galat]').forEach((el) => {
     const nama = el.dataset.galat;
@@ -116,7 +116,7 @@ export function tampilkanGalat(form, errors = {}, pesan = '') {
   $('[aria-invalid="true"]', form)?.focus();
 }
 
-// Mengunci tombol dan mengganti teksnya selama proses berjalan
+
 export async function denganTombol(tombol, teksProses, proses) {
   const semula = tombol.textContent;
   tombol.disabled = true;
@@ -129,7 +129,7 @@ export async function denganTombol(tombol, teksProses, proses) {
   }
 }
 
-// Alur umum formulir: validasi client -> kirim -> tampilkan error dari server
+
 export function pasangFormulir(form, { validasi, kirim, teksProses = 'Memproses...' }) {
   form.noValidate = true;
   form.addEventListener('submit', async (e) => {
@@ -146,7 +146,7 @@ export function pasangFormulir(form, { validasi, kirim, teksProses = 'Memproses.
   });
 }
 
-/* ---------- Sesi, header, dan footer ---------- */
+
 export const param = (nama) => new URLSearchParams(window.location.search).get(nama);
 
 // Tujuan setelah login. Hanya alamat di situs ini yang diterima.
@@ -175,7 +175,7 @@ function pasangHeader(pengguna) {
   const header = $('#header');
   isi(header, html`
     <div class="wadah">
-      <a class="merek" href="/"><img src="/img/logo.svg" alt="">Wisata Ponorogo</a>
+      <a class="merek" href="/"><img src="/img/logo.png" alt="">Wisata Ponorogo</a>
       <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav class="menu" id="menu" aria-label="Menu utama">
         ${menu.map(([url, nama]) => html`<a href="${url}"${kini === url && html` aria-current="page"`}>${nama}</a>`)}
@@ -211,7 +211,7 @@ export async function siapkanHalaman({ peran } = {}) {
   if (!peran || pengguna?.peran === peran) return pengguna;
 
   if (galat || pengguna) {
-    // Server bermasalah, atau login dengan peran yang berbeda
+
     isi($('main'), html`<div class="wadah halaman">${galat
       ? kosong('Halaman gagal dimuat', galat.message, html`<a class="tombol" href="">Coba lagi</a>`)
       : kosong(`Halaman ini khusus ${peran}`, `Keluar dulu, lalu masuk dengan akun ${peran}.`)}</div>`);
