@@ -20,7 +20,9 @@ module.exports = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME,
-    // Dibutuhkan login MySQL 8. Hanya aman untuk MySQL di komputer sendiri.
-    allowPublicKeyRetrieval: ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST),
+    // Dibutuhkan login MySQL 8. Hanya aman untuk MySQL di komputer sendiri
+    // atau di jaringan privat Railway, tidak untuk koneksi lewat internet terbuka.
+    allowPublicKeyRetrieval: ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST)
+      || process.env.DB_HOST.endsWith('.railway.internal'),
   },
 };
