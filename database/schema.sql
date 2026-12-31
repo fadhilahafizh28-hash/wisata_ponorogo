@@ -57,3 +57,10 @@ CREATE TABLE IF NOT EXISTS pemesanan (
   CONSTRAINT fk_pemesanan_customer FOREIGN KEY (customer_id) REFERENCES customer (id),
   CONSTRAINT fk_pemesanan_wisata FOREIGN KEY (wisata_id) REFERENCES wisata (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Isi file foto wisata. Disimpan di database supaya tidak hilang saat web di-deploy ulang.
+CREATE TABLE IF NOT EXISTS foto (
+  nama VARCHAR(50) PRIMARY KEY,
+  tipe VARCHAR(20) NOT NULL,
+  isi MEDIUMBLOB NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
